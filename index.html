@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Board - Hand Gesture Whiteboard</title>
+    
+    <!-- MediaPipe Hands & Drawing Utilities from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Live Webcam Feed (hidden, we draw it to canvas for better control or just layer it) -->
+        <video id="input_video" class="input_video" autoplay playsinline></video>
+        
+        <!-- Whiteboard Canvas Overlay -->
+        <canvas id="output_canvas" class="output_canvas"></canvas>
+
+        <!-- Floating UI Panel -->
+        <div class="ui-panel glass">
+            <h1>Air Board</h1>
+            <p class="subtitle">Draw with your index finger. Hover with index + middle.</p>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Colors</label>
+                    <div class="color-picker" id="color-picker">
+                        <div class="color-swatch active" style="background-color: #ef4444;" data-color="#ef4444"></div>
+                        <div class="color-swatch" style="background-color: #3b82f6;" data-color="#3b82f6"></div>
+                        <div class="color-swatch" style="background-color: #10b981;" data-color="#10b981"></div>
+                        <div class="color-swatch" style="background-color: #f59e0b;" data-color="#f59e0b"></div>
+                        <div class="color-swatch" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Brush Size</label>
+                    <input type="range" id="brush-size" min="2" max="20" value="5">
+                </div>
+
+                <button id="clear-btn" class="primary-btn">Clear Board</button>
+            </div>
+            
+            <div class="status">
+                <span id="gesture-status">Connecting Camera...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
